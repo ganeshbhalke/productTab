@@ -1,0 +1,52 @@
+<p class="head"> Selected For Product :- {{selectedProduct | titlecase}}</p>
+
+<div class="container mt-4">
+  <div class="row">
+
+    <div class="col-lg-4 col-md-6 col-sm-12" *ngFor="let p of productArr">
+
+      <mat-card class="mb-4">
+
+        <img 
+          mat-card-image
+          [src]="p.image"
+          alt="mobile"
+          (click)="onProductClick(p.id)"
+          style="cursor: pointer; height: 220px; object-fit: contain; background: #fff;">
+
+        <mat-card-title class="text-center mt-2">
+          {{ p.name }}
+        </mat-card-title>
+
+        <mat-card-content *ngIf="selectedProduct === p.id">
+
+          <div class="mb-2">
+            <span *ngFor="let star of [1,2,3,4,5]">
+              <i class="bi"
+                 [ngClass]="p.rating >= star ? 'bi-star-fill' : 'bi-star'">
+              </i>
+            </span>
+
+            <span class="bg-success text-white px-2 py-1 rounded ms-2">
+              {{ p.rating }} ★
+            </span>
+          </div>
+
+          <p>{{ p.description }}</p>
+
+          <h6 class="text-primary">₹{{ p.price }}</h6>
+
+        </mat-card-content>
+
+       <mat-card-actions *ngIf="isInEditMode && selectedProduct === p.id">
+  <button mat-raised-button color="primary" class="w-100">
+    Add to Cart
+  </button>
+</mat-card-actions>
+
+      </mat-card>
+
+    </div>
+
+  </div>
+</div>
